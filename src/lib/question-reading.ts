@@ -52,6 +52,16 @@ export function createDirectQuestionReading(record: CastRecord, academic?: ExamR
       actions: [safety.urgent], boundary: safety.readingBoundary,
     }
   }
+  if (/(睡醒|几点醒|什么时候醒|醒来|几点起床|起床时间)/.test(question)) {
+    const target = /(明天|明早|明晨|明日)/.test(question) ? '明天' : /(后天|后早)/.test(question) ? '后天' : /(今天|今早|今晨)/.test(question) ? '今天' : '这次'
+    return {
+      intent: 'time', headline: `${target}的醒来时间应以实际安排为准`,
+      answer: `就“${question}”这个问题，你问的是${target}的醒来时间，不是入睡时间。传统象意提示${advice}，但具体几点醒来应由闹钟、课程、工作或出行等现实安排确定。`,
+      reasons,
+      actions: [`先查看${target}的闹钟、课程、工作或出行安排，确定必须醒来的时间。`, '保证足够睡眠时长，再倒推前一晚的入睡安排。'],
+      boundary: '卦象不能确定具体醒来钟点，也不能替代现实日程与健康建议。',
+    }
+  }
   if (/(几点睡|什么时候睡|何时睡|睡觉|入睡|作息|熬夜|睡眠)/.test(question)) {
     const target = /(明天|明晚|明日)/.test(question) ? 'tomorrow' : /(后天|后晚)/.test(question) ? 'day-after' : /(今天|今晚|今日)/.test(question) ? 'today' : 'general'
     if (target === 'tomorrow') {

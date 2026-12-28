@@ -20,6 +20,12 @@ describe('针对问题的直接解析', () => {
     expect(tomorrow.actions.join('')).toContain('明天必须完成')
     expect(today.boundary).toContain('当前的现实作息')
   })
+  it('睡醒问题按醒来时间解释，不混为入睡问题', () => {
+    const reading = createDirectQuestionReading(make('明天几点睡醒'))
+    expect(reading.headline).toContain('醒来时间')
+    expect(reading.answer).toContain('醒来时间，不是入睡时间')
+    expect(reading.actions.join('')).toContain('闹钟')
+  })
   it('选择、结果与一般问题分别有实际回应', () => {
     expect(createDirectQuestionReading(make('我要不要换工作')).intent).toBe('choice')
     expect(createDirectQuestionReading(make('这件事能不能成功')).intent).toBe('outcome')
