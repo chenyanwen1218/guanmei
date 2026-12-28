@@ -7,12 +7,18 @@ import { DEFAULT_RULES } from '../src/lib/types'
 const make = (question: string) => createCast({ method: 'time', datetime: '2026-12-28T21:14', options: { ...DEFAULT_RULES } }, { id: 'direct-answer', question, category: '日常', createdAt: '2026-12-28T13:14:00.000Z' })
 
 describe('针对问题的直接解析', () => {
-  it('睡觉时间问题有直接结论，但不编造具体钟点', () => {
-    const reading = createDirectQuestionReading(make('今天几点睡觉'))
-    expect(reading.intent).toBe('sleep')
-    expect(reading.answer).toContain('不能给出具体钟点')
-    expect(reading.actions.join('')).toContain('起床时间')
-    expect(reading.boundary).toContain('身体状态')
+  it('睡觉时间问题有直接结论，并按今天、明天、后天区分', () => {
+    const today = createDirectQuestionReading(make('今天几点睡觉'))
+    const tomorrow = createDirectQuestionReading(make('明天几点睡觉'))
+    const dayAfter = createDirectQuestionReading(make('后天几点睡觉'))
+    expect(today.intent).toBe('sleep')
+    expect(today.answer).toContain('今晚的作息')
+    expect(tomorrow.answer).toContain('明晚的作息')
+    expect(dayAfter.answer).toContain('后天的作息')
+    expect(tomorrow.headline).not.toBe(today.headline)
+    expect(dayAfter.headline).not.toBe(tomorrow.headline)
+    expect(tomorrow.actions.join('')).toContain('明天必须完成')
+    expect(today.boundary).toContain('当前的现实作息')
   })
   it('选择、结果与一般问题分别有实际回应', () => {
     expect(createDirectQuestionReading(make('我要不要换工作')).intent).toBe('choice')
