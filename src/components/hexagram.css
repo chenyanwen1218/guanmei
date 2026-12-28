@@ -1,0 +1,399 @@
+/* finesse · component: hexagram · register=product
+ * states: quiet · changing · labeled · compact · invalid · forced-colors · reduced-motion
+ * tokens: inherited ink / vermilion / font-ui / font-display */
+.gm-diagram,
+.gm-trigram,
+.gm-brand {
+  --gm-line-ink: var(--ink-1, #26352d);
+  --gm-moving-ink: var(--accent, #a64b3c);
+  --gm-text-ink: var(--ink-2, #4f6056);
+  box-sizing: border-box;
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
+
+.gm-diagram {
+  --gm-diagram-width: 150px;
+  --gm-line-width: 84px;
+  --gm-line-height: 8px;
+  --gm-position-width: 0px;
+  --gm-moving-width: 0px;
+  --gm-column-gap: 6px;
+  --gm-row-gap: 6px;
+  --gm-row-height: 8px;
+  display: block;
+  width: 100%;
+  max-width: var(--gm-diagram-width);
+  min-width: 0;
+  margin: 16px auto 8px;
+  padding: 0;
+  line-height: 1.4;
+  container-name: gm-hexagram;
+  container-type: inline-size;
+}
+
+.gm-diagram.gm-diagram--large {
+  --gm-diagram-width: 84px;
+}
+
+.gm-diagram.gm-diagram--labeled,
+.gm-diagram.gm-diagram--has-moving {
+  --gm-position-width: 28px;
+  --gm-moving-width: 28px;
+  --gm-row-height: 18px;
+  --gm-row-gap: 5px;
+}
+
+.gm-diagram.gm-diagram--large.gm-diagram--labeled,
+.gm-diagram.gm-diagram--large.gm-diagram--has-moving {
+  --gm-diagram-width: 162px;
+}
+
+.gm-diagram.gm-diagram--small {
+  --gm-diagram-width: 66px;
+  --gm-line-width: 60px;
+  --gm-line-height: 6px;
+}
+
+.gm-diagram.gm-diagram--small.gm-diagram--labeled {
+  --gm-diagram-width: 126px;
+  --gm-position-width: 26px;
+  --gm-moving-width: 26px;
+  --gm-row-gap: 4px;
+}
+
+.gm-diagram.gm-diagram--small.gm-diagram--has-moving:not(.gm-diagram--labeled) {
+  --gm-position-width: 0px;
+  --gm-moving-width: 24px;
+  --gm-diagram-width: 96px;
+}
+
+.gm-diagram .gm-yao-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gm-row-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.gm-diagram .yao-row.gm-yao-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gm-column-gap);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--gm-row-height);
+  margin: 0;
+  padding: 0;
+}
+
+.gm-diagram .gm-line.yao-line,
+.gm-trigram .gm-line.yao-line {
+  display: block;
+  flex: 0 1 var(--gm-line-width, 100%);
+  width: var(--gm-line-width, 100%);
+  max-width: 100%;
+  min-width: 0;
+  height: var(--gm-line-height, 4.5px);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gm-line-ink);
+}
+
+.gm-diagram .gm-line.yao-line.yao-yin,
+.gm-trigram .gm-line.yao-line.yao-yin {
+  background: transparent;
+}
+
+/* 实爻占满宽度；阴爻的两半严格对称，中间始终保留真正的空白断口。 */
+.gm-line .gm-yao-bar {
+  fill: currentColor;
+}
+
+.gm-diagram .gm-line.yao-line[data-moving="true"] {
+  color: var(--gm-moving-ink);
+}
+
+.gm-diagram .yao-position.gm-position {
+  position: static;
+  display: inline-flex;
+  flex: 0 0 var(--gm-position-width);
+  align-items: center;
+  justify-content: center;
+  width: var(--gm-position-width);
+  min-width: 0;
+  margin: 0;
+  color: var(--gm-text-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.gm-position-full {
+  display: inline;
+}
+
+.gm-position-short {
+  display: none;
+}
+
+.gm-position-spacer {
+  display: block;
+  flex: 0 0 var(--gm-position-width);
+  width: var(--gm-position-width);
+  min-width: 0;
+}
+
+.gm-diagram .moving-label.gm-moving-label {
+  position: static;
+  display: inline-flex;
+  flex: 0 0 var(--gm-moving-width);
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--gm-moving-width);
+  min-width: 0;
+  min-height: 18px;
+  margin: 0;
+  padding: 0 2px;
+  border: 1px solid var(--gm-moving-ink);
+  border-radius: 4px;
+  background: var(--accent-soft, transparent);
+  color: var(--ink-1, #26352d);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.gm-moving-label > span {
+  display: block;
+  min-width: 0;
+}
+
+.gm-moving-icon {
+  display: block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  color: var(--gm-moving-ink);
+}
+
+.gm-moving-spacer {
+  display: block;
+  flex: 0 0 var(--gm-moving-width);
+  width: var(--gm-moving-width);
+  min-width: 0;
+}
+
+.gm-diagram .gm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.gm-trigram.trigram-diagram {
+  --gm-line-width: 100%;
+  --gm-line-height: 4.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 28px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.gm-trigram .gm-line.yao-line {
+  flex: 0 0 auto;
+  height: 4.5px;
+}
+
+.gm-brand.brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: var(--gm-moving-ink);
+  color: var(--on-accent, #fffdf8);
+}
+
+.gm-brand .gm-brand-glyph {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.gm-unavailable.gm-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 180px;
+  min-height: 54px;
+  margin: 8px auto;
+  padding: 6px;
+  color: var(--ink-1, #26352d);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.gm-unavailable-help {
+  color: var(--gm-text-ink);
+  font-size: 12px;
+}
+
+.gm-trigram.gm-unavailable {
+  width: 72px;
+  min-height: 54px;
+}
+
+/* 按组件自身的可用宽度适应，而不只依赖视口；完整爻名仍保留给读屏。 */
+@container gm-hexagram (max-width: 148px) {
+  .gm-diagram.gm-diagram--labeled .gm-yao-list,
+  .gm-diagram.gm-diagram--has-moving .gm-yao-list {
+    --gm-position-width: 14px;
+    --gm-moving-width: 20px;
+    --gm-column-gap: 4px;
+  }
+
+  .gm-position-full {
+    display: none;
+  }
+
+  .gm-position-short {
+    display: inline;
+  }
+
+  .gm-moving-icon {
+    display: none;
+  }
+}
+
+@container gm-hexagram (max-width: 116px) {
+  .gm-diagram.gm-diagram--labeled .gm-yao-list,
+  .gm-diagram.gm-diagram--has-moving .gm-yao-list {
+    --gm-position-width: 14px;
+    --gm-moving-width: 20px;
+    --gm-column-gap: 3px;
+    --gm-row-gap: 4px;
+  }
+}
+
+@container gm-hexagram (max-width: 64px) {
+  .gm-diagram.gm-diagram--small .gm-yao-list {
+    --gm-line-width: 100%;
+    --gm-line-height: 4px;
+    --gm-row-gap: 4px;
+  }
+
+  .gm-unavailable-help {
+    display: none;
+  }
+}
+
+/* 保留既有历史小卦的嵌入契约，不覆盖周围的历史布局。 */
+.history-mini-hex .gm-diagram.gm-diagram--small {
+  --gm-line-width: 30px;
+  --gm-line-height: 4px;
+  --gm-row-gap: 4px;
+  max-width: 32px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .gm-brand.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .gm-brand .gm-brand-glyph {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .gm-diagram .yao-position.gm-position,
+  .gm-unavailable-help {
+    color: var(--ink-1, #26352d);
+  }
+
+  .gm-diagram .moving-label.gm-moving-label {
+    border-color: var(--gm-moving-ink);
+  }
+}
+
+@media (forced-colors: active) {
+  .gm-diagram .gm-line.yao-line,
+  .gm-trigram .gm-line.yao-line {
+    color: CanvasText;
+  }
+
+  .gm-diagram .gm-line.yao-line[data-moving="true"] {
+    color: Highlight;
+  }
+
+  .gm-diagram .yao-position.gm-position,
+  .gm-unavailable-help {
+    color: CanvasText;
+  }
+
+  .gm-diagram .moving-label.gm-moving-label {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .gm-moving-icon {
+    color: CanvasText;
+  }
+
+  .gm-brand.brand-mark,
+  .gm-unavailable.gm-unavailable {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+/* 图形本身静止可读，独立导入时也不引入动画；尊重系统减少动态效果。 */
+@media (prefers-reduced-motion: reduce) {
+  .gm-diagram,
+  .gm-diagram *,
+  .gm-trigram,
+  .gm-trigram *,
+  .gm-brand,
+  .gm-brand * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
