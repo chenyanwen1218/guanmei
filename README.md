@@ -1,6 +1,22 @@
 # 观梅 · 古梅花易数
 
+**公开网页：[https://chenyanwen1218.github.io/guanmei/](https://chenyanwen1218.github.io/guanmei/)**  
+**源码仓库：[https://github.com/chenyanwen1218/guanmei](https://github.com/chenyanwen1218/guanmei)**
+
 一个中文、响应式、本地运行的日常起卦网页。先完成可核对的古法计算，再给出清楚、克制的本地卦意与反思提示。
+
+## GitHub Pages 部署
+
+本仓库的 `gh-pages` 分支保存生产构建，公开站点使用项目子目录 `/guanmei/`。Vite 配置采用相对资源路径，页面使用哈希路由，因此无需服务器路由重写。
+
+重新发布：
+
+```bash
+npm run build
+npx gh-pages -d dist
+```
+
+修改源代码后请同时提交并推送 `main`，再重新发布 `gh-pages`。
 
 ## 启动
 
