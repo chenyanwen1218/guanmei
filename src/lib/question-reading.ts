@@ -26,7 +26,7 @@ function subjectAdvice(record: CastRecord): string {
 }
 
 function baseReasons(record: CastRecord): string[] {
-  const reasons = [`本卦「${record.hexagram.fullName}」，${record.hexagram.upper.theme}与${record.hexagram.lower.theme}是这次解读的主要象意。`]
+  const reasons = [`本卦「${record.hexagram.fullName}」，主要象意包括“${record.hexagram.upper.theme}”与“${record.hexagram.lower.theme}”。`]
   if (record.body && record.use) reasons.push(`体卦${record.body.name}属${record.body.element}，用卦${record.use.name}属${record.use.element}，传统关系为“${relationName(record)}”。`)
   reasons.push(`动爻${record.reading.movingText.label}（白话）：“${record.reading.movingText.text}”`)
   return reasons
@@ -55,7 +55,7 @@ export function createDirectQuestionReading(record: CastRecord, academic?: ExamR
   if (/(几点睡|什么时候睡|何时睡|睡觉|入睡|作息|熬夜|睡眠)/.test(question)) {
     return {
       intent: 'sleep', headline: '今晚宜规律收尾，不继续拖延',
-      answer: `就“${question}”这个问题，传统象意更支持${advice}，并把作息看作需要主动稳定的事情。它不能给出具体钟点。`,
+      answer: `就“${question}”这个问题，传统象意提示${advice}，并把作息看作需要主动稳定的事情。它不能给出具体钟点。`,
       reasons,
       actions: ['按明天的起床时间和必须完成的事项，倒推一个可执行的入睡时间。', '睡前减少手机和高刺激信息，给身体留出安静收尾的时间。'],
       boundary: '今天几点睡觉取决于现实作息与身体状态，卦象不能确定具体钟点，也不能替代健康建议。',
