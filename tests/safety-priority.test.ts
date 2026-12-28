@@ -13,6 +13,7 @@ describe('本地安全提示的优先级', () => {
   })
   it('一般健康与专业问题有边界，普通学业问题不误触发', () => {
     expect(classifySafety('最近怀孕了，需要注意什么？')?.level).toBe('health')
+    expect(classifySafety('我身体有什么问题吗？')?.level).toBe('health')
     expect(classifySafety('要不要投资股票？')?.level).toBe('legalFinancial')
     expect(classifySafety('我想看看我外甥女的中考成绩')).toBeNull()
   })

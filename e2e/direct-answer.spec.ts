@@ -38,6 +38,14 @@ test('睡醒问题明确是醒来时间而非入睡时间', async ({ page }) => 
   await expect(page.locator('.direct-answer-actions')).toContainText('闹钟')
 })
 
+test('身体健康问题优先给医疗边界而非泛化日常建议', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('你的问题').fill('我身体有什么问题吗')
+  await page.getByRole('button', { name: '起一卦', exact: true }).click()
+  await expect(page.locator('.safety-notice')).toContainText('专业人员')
+  await expect(page.locator('.direct-answer')).toContainText('不能诊断病情')
+})
+
 test('代问中考成绩的直接结果包含传统象意且没有分数保证', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('你的问题').fill('我想看看我外甥女的中考成绩')
