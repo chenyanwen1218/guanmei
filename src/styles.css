@@ -517,6 +517,18 @@ input[aria-invalid="true"]:focus, textarea[aria-invalid="true"]:focus, select[ar
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
+.direct-answer { background: var(--surface-2); border: 1px solid var(--accent-border); border-radius: 12px; padding: 18px; margin: 18px 0; }
+.direct-answer-label { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 11px; font-weight: 600; }
+.direct-answer h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.6; margin: 7px 0 10px; }
+.direct-answer-text { color: var(--ink-1); font-size: 14px; line-height: 1.85; margin: 0 0 12px; }
+.direct-answer-reasons { margin: 10px 0; padding-left: 18px; color: var(--ink-2); font-size: 12px; line-height: 1.8; }
+.direct-answer-reasons li { margin: 5px 0; }
+.direct-answer-actions { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.direct-answer-actions h4 { font-size: 12px; font-weight: 600; margin: 0 0 7px; }
+.direct-answer-actions ol { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 12px; line-height: 1.8; }
+.direct-answer-actions li { margin: 5px 0; }
+.direct-answer-boundary { color: var(--ink-3); font-size: 11px; line-height: 1.8; margin: 12px 0 0; }
+
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover:not(:disabled) { box-shadow: 0 5px 14px -6px rgba(161, 75, 61, .38); }
 }
@@ -574,6 +586,10 @@ input[aria-invalid="true"]:focus, textarea[aria-invalid="true"]:focus, select[ar
 }
 
 @media (max-width: 640px) {
+  .direct-answer { padding: 15px; }
+  .direct-answer h3 { font-size: 17px; }
+  .direct-answer-text { font-size: 13px; }
+  .direct-answer-reasons, .direct-answer-actions ol { font-size: 12px; }
   :root { --nav-height: 92px; }
   .header-inner { height: var(--nav-height); padding: 2px var(--mobile-gutter) 0; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
   .brand { gap: 9px; }

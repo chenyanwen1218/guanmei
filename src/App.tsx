@@ -10,6 +10,7 @@ import { ConfirmDialog, Toast } from './components/ui'
 import { beijingNowInput, getCastCalendar } from './lib/calendar'
 import { createCast, exampleCast } from './lib/meihua'
 import { resolveExamReading } from './lib/exam-reading-context'
+import { createDirectQuestionReading } from './lib/question-reading'
 import { DEFAULT_INQUIRY, DEFAULT_RULES } from './lib/types'
 import type { CastDraft, CastRecord, View } from './lib/types'
 import { DRAFT_KEY, HISTORY_KEY, MAX_RECORDS, exportRecords, loadDraft, loadHistory, parseImportedRecords, safeLocalStorage, saveDraft, saveHistory } from './lib/storage'
@@ -384,8 +385,9 @@ export default function App() {
   }
   const handleCopy = async (record: CastRecord) => {
     const academic = resolveExamReading(record)
+    const direct = createDirectQuestionReading(record, academic)
     const safety = record.reading.safety
-    const text = [`观梅 · 古梅花易数`, `问题：${record.question}`, ...(safety ? [safety.heading, safety.text, safety.urgent] : []), `本卦：${record.hexagram.fullName}；动爻：第${record.movingLine}爻`, `互卦：${record.nuclear.fullName}；变卦：${record.changed.fullName}`, `${record.reading.title}`, record.reading.overview, record.reading.bodyUse, record.reading.change, ...(academic ? [academic.headline, academic.summary, academic.scripture.text, academic.outcome] : []), `起卦时间：${record.input.datetime}（北京时间）`, `卦象仅供传统文化体验与自我反思，不替代专业意见。`].join('\n')
+    const text = [`观梅 · 古梅花易数`, `问题：${record.question}`, ...(safety ? [safety.heading, safety.text, safety.urgent] : []), `解析结果：${direct.headline}`, direct.answer, `本卦：${record.hexagram.fullName}；动爻：第${record.movingLine}爻`, `互卦：${record.nuclear.fullName}；变卦：${record.changed.fullName}`, `${record.reading.title}`, record.reading.overview, record.reading.bodyUse, record.reading.change, ...(academic ? [academic.headline, academic.summary, academic.scripture.text, academic.outcome] : []), `起卦时间：${record.input.datetime}（北京时间）`, `卦象仅供传统文化体验与自我反思，不替代专业意见。`].join('\n')
     try {
       try { await navigator.clipboard.writeText(text) }
       catch {

@@ -423,9 +423,11 @@ beforeAll(async () => {
 }, 30_000)
 
 afterAll(async () => {
-  await browser?.close()
-  await server?.close()
-}, 30_000)
+  await Promise.race([
+    Promise.allSettled([server?.close(), browser?.close()]),
+    new Promise((resolve) => setTimeout(resolve, 5_000)),
+  ])
+}, 10_000)
 
 type AppOptions = { seed?: Record<string, string>; path?: string; failure?: 'denied' | 'quota' }
 

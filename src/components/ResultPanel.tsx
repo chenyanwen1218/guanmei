@@ -4,6 +4,7 @@ import { displayDateTime } from '../lib/calendar'
 import { relationName } from '../lib/interpret'
 import { SAFETY_SUPPORT_COPY } from '../lib/copy'
 import { resolveExamReading } from '../lib/exam-reading-context'
+import { createDirectQuestionReading } from '../lib/question-reading'
 import { ExamReading } from './ExamReading'
 import { POSITIONS } from '../lib/trigram'
 import type { CastRecord } from '../lib/types'
@@ -15,6 +16,7 @@ export function ResultPanel({ record, persisted, onSave, onCopy, onNew, onUpdate
   onNew: () => void; onUpdate: (id: string, patch: Partial<Pick<CastRecord, 'note' | 'reflection' | 'bookmarked'>>) => void; onGuide: (section?: string) => void
 }) {
   const academicReading = useMemo(() => resolveExamReading(record), [record])
+  const directReading = useMemo(() => createDirectQuestionReading(record, academicReading), [record, academicReading])
   const [tab, setTab] = useState(academicReading ? 'academic' : 'reading')
   const [note, setNote] = useState(record.note || '')
   const [reflection, setReflection] = useState(record.reflection)
@@ -37,6 +39,14 @@ export function ResultPanel({ record, persisted, onSave, onCopy, onNew, onUpdate
 
       {safety && <div className={`safety-notice${safety.priority ? ' safety-notice--urgent' : ''}`} role={safety.priority ? 'alert' : 'note'}><h3>{safety.heading}</h3><p>{safety.text}</p><p><strong>{safety.urgent}</strong></p><p>{safety.readingBoundary}</p></div>}
       {pauseReading && <div className="paused-reading"><p>{SAFETY_SUPPORT_COPY.pauseReading}</p><p>{SAFETY_SUPPORT_COPY.noEmergencyService}</p><button type="button" className="button button-primary" onClick={onNew}>重新填写问题</button><button type="button" className="text-button" onClick={() => setShowReadingAfterSafety(true)}>{safety?.level === 'crisis' ? '我现在安全，仍要查看卦象' : '我已获得现实帮助，仍要查看卦象'}</button></div>}
+      {!pauseReading && <section className="direct-answer" aria-labelledby="direct-answer-title">
+        <span className="direct-answer-label"><ShieldCheck size={15} />解析结果</span>
+        <h3 id="direct-answer-title">{directReading.headline}</h3>
+        <p className="direct-answer-text">{directReading.answer}</p>
+        {directReading.reasons.length > 0 && <ul className="direct-answer-reasons">{directReading.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
+        <div className="direct-answer-actions"><h4>现在可以怎么做</h4><ol>{directReading.actions.map((action) => <li key={action}>{action}</li>)}</ol></div>
+        <p className="direct-answer-boundary">{directReading.boundary}</p>
+      </section>}
       {!pauseReading && <>
       <div className="hexagram-stage">
         <div className="hexagram-part original-part"><span className="hexagram-role">本卦 · 当下</span><h3>{record.hexagram.fullName}</h3><HexagramDiagram hexagram={record.hexagram} movingLines={record.changingLines} showPositions /><p>第 {record.hexagram.number} 卦 · {POSITIONS[record.movingLine - 1]}动</p></div>
